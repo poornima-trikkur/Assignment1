@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Grouper Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="9" height="5" rx="2" fill="#6C63FF"/>
+            <rect x="13" y="3" width="9" height="5" rx="2" fill="#A78BFA"/>
+            <rect x="2" y="10" width="9" height="5" rx="2" fill="#34D399"/>
+            <rect x="13" y="10" width="9" height="5" rx="2" fill="#60A5FA"/>
+            <rect x="2" y="17" width="20" height="4" rx="2" fill="#6C63FF" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Tab Grouper</span>
+          <span class="logo-pro">PRO</span>
+        </div>
+      </div>
+      <div class="tab-counter" id="tabCounter">
+        <span id="tabCount">—</span>
+        <span class="tab-label">tabs</span>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat">
+        <span class="stat-value" id="openTabsCount">—</span>
+        <span class="stat-label">Open</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="groupedTabsCount">—</span>
+        <span class="stat-label">Grouped</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="groupsCount">—</span>
+        <span class="stat-label">Categories</span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="btn btn-primary" id="groupBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M4 6h16M4 12h8M4 18h12"/>
+        </svg>
+        Group Tabs
+      </button>
+      <button class="btn btn-outline" id="ungroupBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+        Ungroup All
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search by title or domain…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="search-results-chip" id="searchResultsChip" style="display:none;"></span>
+        <button class="search-clear" id="searchClear" title="Clear search" style="display:none;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Message -->
+    <div class="status-wrap" id="statusWrap" style="display:none;">
+      <div class="status" id="statusMsg"></div>
+    </div>
+
+    <!-- Groups Preview -->
+    <div class="section" id="groupsSection" style="display:none;">
+      <div class="section-header">
+        <span class="section-title">Groups Created</span>
+        <span class="section-badge" id="groupsBadge">0</span>
+      </div>
+      <div class="groups-list" id="groupsList"></div>
+    </div>
+
+    <!-- All Tabs List -->
+    <div class="section" id="allTabsSection">
+      <div class="section-header">
+        <span class="section-title">Open Tabs</span>
+        <button class="refresh-btn" id="refreshBtn" title="Refresh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tabs-list" id="tabsList">
+        <div class="loading">
+          <div class="spinner"></div>
+          <span>Loading tabs…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="scope-toggle">
+        <label class="toggle-label">
+          <input type="checkbox" id="allWindowsToggle" />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span>All Windows</span>
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
