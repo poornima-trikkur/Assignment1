@@ -2,6 +2,9 @@
 
 Tab Grouper Pro is a premium Chrome extension designed to declutter your browsing experience. It intelligently organizes your open tabs into logical groups and provides a powerful search interface to find exactly what you need in seconds.
 
+## Youtube link
+https://youtu.be/NF15bl6SazI
+
 ## 🌟 Key Features
 
 -   **Dynamic Intelligent Grouping**: Automatically clusters tabs based on domain names and significant keywords in tab titles.
